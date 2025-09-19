@@ -13,9 +13,12 @@ import java.util.Optional;
 @Repository
 public interface DetailsRepository extends CrudRepository<Details, Integer> {
 
-
+    //TODO -- Ask simon if ignorecase is ok in this instance?
     Optional<Details> findByEmailIgnoreCase(String email);
+
+    //TODO -- Ask simon if ignorecase is ok in this instance?
     List<Details> findByNameContainingIgnoreCase(String s);
+
     List<Details> findByNameIgnoreCase(String name);
 
 }
