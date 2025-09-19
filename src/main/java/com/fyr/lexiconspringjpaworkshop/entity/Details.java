@@ -4,13 +4,16 @@ package com.fyr.lexiconspringjpaworkshop.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Entity
+@Table(name="details")
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-@Getter
 public class Details {
 
     @Id
@@ -34,5 +37,17 @@ public class Details {
         this.email = email;
         this.name = name;
         this.birthDate = birthDate;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Details details)) return false;
+        return id == details.id && Objects.equals(email, details.email) && Objects.equals(name, details.name) && Objects.equals(birthDate, details.birthDate);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, email, name, birthDate);
     }
 }

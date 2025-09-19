@@ -3,10 +3,14 @@ package com.fyr.lexiconspringjpaworkshop.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.CascadeType;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Entity
+@Table(name="app_user")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -28,12 +32,12 @@ public class AppUser {
     @ToString.Exclude
     private String password;
 
-
     private LocalDate regDate;
 
     @Setter
     @OneToOne
     @JoinColumn(name="details_id")
+    @Cascade(CascadeType.ALL)
     private Details userDetails;
 
     public AppUser(String username, String password, LocalDate regDate, Details userDetails) {
@@ -41,5 +45,17 @@ public class AppUser {
         this.password = password;
         this.regDate = regDate;
         this.userDetails = userDetails;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof AppUser appUser)) return false;
+        return id == appUser.id && Objects.equals(username, appUser.username) && Objects.equals(password, appUser.password) && Objects.equals(regDate, appUser.regDate) && Objects.equals(userDetails, appUser.userDetails);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, username, password, regDate, userDetails);
     }
 }
