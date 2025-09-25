@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name="books")
@@ -16,7 +17,7 @@ public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="id", unique = true, updatable  = false, nullable = false)
+    @Column(name="book_id", unique = true, updatable  = false, nullable = false)
     private int id;
 
     @Column(name="isbn")
@@ -28,42 +29,21 @@ public class Book {
     @Column(name="max_loan_days")
     private int maxLoanDays;
 
+    @ManyToMany(mappedBy = "writtenBooks")
+    private Set<Author> authors;
+
+    //TODO -- go over this class to make sure it is as should be.
+
     public Book(String isbn, String title, int maxLoanDays) {
         this.isbn = isbn;
         this.title = title;
         this.maxLoanDays = maxLoanDays;
     }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getIsbn() {
-        return isbn;
-    }
-
-    public void setIsbn(String isbn) {
+    public Book(String isbn, String title, int maxLoanDays, Set<Author> authors) {
         this.isbn = isbn;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
         this.title = title;
-    }
-
-    public int getMaxLoanDays() {
-        return maxLoanDays;
-    }
-
-    public void setMaxLoanDays(int maxLoanDays) {
         this.maxLoanDays = maxLoanDays;
+        this.authors = authors;
     }
 
     @Override

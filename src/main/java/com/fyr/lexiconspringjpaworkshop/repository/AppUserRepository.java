@@ -15,7 +15,6 @@ import java.util.Optional;
 public interface AppUserRepository extends CrudRepository<AppUser, Integer> {
 
 
-    //TODO -- Ask simon if ignorecase is ok in this instance?
     Optional<AppUser> findByUsernameIgnoreCase(String username);
     List<AppUser> findByRegDateAfterAndRegDateBefore(LocalDate afterDate, LocalDate beforeDate);
     List<AppUser> findByUserDetailsId(int id);

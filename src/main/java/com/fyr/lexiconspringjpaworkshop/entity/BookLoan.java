@@ -16,7 +16,7 @@ public class BookLoan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "book_loan_id", unique = true, nullable = false, updatable = false)
+    @Column(name = "bookloan_id", unique = true, nullable = false, updatable = false)
     private int id;
 
     @Column(name="loan_date", nullable = false, updatable = false)
@@ -34,7 +34,7 @@ public class BookLoan {
     private AppUser borrower;
 
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
-    @JoinColumn(name="id")
+    @JoinColumn(name="book_id")
     private Book book;
 
     //TODO -- Go through the cascadetypes to make sure they are correct.
