@@ -20,7 +20,7 @@ public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter
-    @Column(nullable = false, updatable = false, unique = true)
+    @Column(name ="id", nullable = false, updatable = false, unique = true)
     private int id;
 
     @Setter
