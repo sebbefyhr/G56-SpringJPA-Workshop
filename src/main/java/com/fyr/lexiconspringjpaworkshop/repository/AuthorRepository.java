@@ -32,6 +32,4 @@ public interface AuthorRepository extends JpaRepository<Author, Integer> {
     @NativeQuery("select '*' from author where author_id = (select '*' from books where author_id = 'id')")
     Collection<Author>findByWrittenBooksId(@Param("id")int id);
 
-
 }
-
