@@ -2,7 +2,9 @@ package com.fyr.lexiconspringjpaworkshop.repository;
 
 import com.fyr.lexiconspringjpaworkshop.entity.Author;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
@@ -10,6 +12,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 @Repository
+@EnableJpaRepositories
 public interface AuthorRepository extends JpaRepository<Author, Integer> {
 
     Collection<Author> findByFirstName(String firstName);
@@ -18,14 +21,15 @@ public interface AuthorRepository extends JpaRepository<Author, Integer> {
 
     //TODO -- test to see if below queries are working?!.
 
-    @Query("select '*'a from author where a.first_name like %?1% or  a.last_name like %?1%")
+    @NativeQuery("select '*' from author where first_name like '%str%' or last_name like '%str%'")
     Collection<Author> findByFirstNameContainingOrLastNameContaining(@Param("str") String str);
 
-    @Query("update author a set a.first_name = ?1, a.last_name = ?2 where a.id = ?3")
-    Author updateNameById(String fname, String lname, int id);
+
+    @NativeQuery("update author set first_name = 'fname' and last_name = 'lname' where author_id = 'id'")
+    Author updateNameById(@Param("fname")String fname, @Param("lname") String lname, @Param("id") int id);
 
 
-    @Query("select '*'a from author where a.id = (select '*' b from book where b.id = ?1 )")
+    @NativeQuery("select '*' from author where author_id = (select '*' from books where author_id = 'id')")
     Collection<Author>findByWrittenBooksId(@Param("id")int id);
 
 
