@@ -17,19 +17,19 @@ public class Author {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="author_id", nullable = false, unique = true)
+    @Column(name = "author_id", nullable = false, unique = true)
     private int id;
 
-    @Column(name="first_name", nullable = false)
+    @Column(name = "first_name", nullable = false)
     private String firstName;
 
-    @Column(name="last_name")
+    @Column(name = "last_name", nullable = false)
     private String lastName;
 
     @ManyToMany
-    @JoinTable(name="author_books",
-        joinColumns = @JoinColumn(name="author_id"),
-            inverseJoinColumns = @JoinColumn(name="book_id"))
+    @JoinTable(name = "author_books",
+            joinColumns = @JoinColumn(name = "author_id"),
+            inverseJoinColumns = @JoinColumn(name = "book_id"))
     private Set<Book> writtenBooks;
 
     public Author(String firstName, String lastName, Set<Book> books) {

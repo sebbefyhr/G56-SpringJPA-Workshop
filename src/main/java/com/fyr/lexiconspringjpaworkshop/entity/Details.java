@@ -18,19 +18,19 @@ public class Details {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(unique = true, updatable = false, nullable = false)
+    @Column(name = "id", unique = true, updatable = false, nullable = false)
     private int id;
 
     @Setter
-    @Column(unique = true, length = 100, nullable = false)
+    @Column(name = "email", unique = true, length = 100, nullable = false)
     private String email;
 
     @Setter
-    @Column(nullable = false, length = 100)
+    @Column(name = "name",nullable = false, length = 100)
     private String name;
 
     @Setter
-    @Column(nullable = false )
+    @Column(name = "birth_date",nullable = false )
     private LocalDate birthDate;
 
     public Details(String email, String name, LocalDate birthDate) {

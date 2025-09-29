@@ -32,6 +32,7 @@ public class AppUser {
     @ToString.Exclude
     private String password;
 
+    @Column(name="reg_date")
     private LocalDate regDate;
 
     @Setter
