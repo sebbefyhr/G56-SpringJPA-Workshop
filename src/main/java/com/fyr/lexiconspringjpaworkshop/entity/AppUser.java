@@ -7,6 +7,7 @@ import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.CascadeType;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -41,11 +42,25 @@ public class AppUser {
     @Cascade(CascadeType.ALL)
     private Details userDetails;
 
-    public AppUser(String username, String password, LocalDate regDate, Details userDetails) {
+    @Setter
+    @OneToMany
+    @JoinColumn(name="bookloan_id")
+    @Cascade(CascadeType.ALL)
+    private List<BookLoan> bookLoans;
+
+    public AppUser(String username, String password, LocalDate regDate, Details userDetails, List<BookLoan> bookLoans) {
         this.username = username;
         this.password = password;
         this.regDate = regDate;
         this.userDetails = userDetails;
+        this.bookLoans = bookLoans;
+    }
+
+    public void addBookLoan(BookLoan bl){
+
+        //TODO -- ask simon if correct way? if bi-directional this way.
+        bl.setBorrower(this);
+        bookLoans.add(bl);
     }
 
     @Override
