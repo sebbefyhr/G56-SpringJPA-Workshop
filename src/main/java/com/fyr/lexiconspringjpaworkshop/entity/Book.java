@@ -47,6 +47,12 @@ public class Book {
         this.authors = authors;
     }
 
+    public void addAuthor( Author author){
+        //TODO -- test to see it works correct.
+        author.getWrittenBooks().add(this);
+        authors.add(author);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Book book)) return false;

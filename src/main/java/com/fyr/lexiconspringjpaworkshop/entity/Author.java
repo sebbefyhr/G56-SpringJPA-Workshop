@@ -6,6 +6,9 @@ import lombok.*;
 import java.util.Objects;
 import java.util.Set;
 
+//TODO --- TEST this class against H2 database.
+
+
 @Entity
 @Table(name = "author")
 @Getter
@@ -38,6 +41,12 @@ public class Author {
         this.writtenBooks = books;
     }
 
+    public void addBook(Book book){
+
+        //TODO -- test to see it works correct.
+        book.getAuthors().add(this);
+        writtenBooks.add(book);
+    }
 
     @Override
     public boolean equals(Object o) {
