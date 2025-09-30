@@ -19,8 +19,6 @@ public interface AuthorRepository extends JpaRepository<Author, Integer> {
     Collection<Author> findByLastName(String lastName);
 
 
-    //TODO -- test to see if below queries are working?!.
-
     @NativeQuery("select '*' from author where first_name like '%str%' or last_name like '%str%'")
     Collection<Author> findByFirstNameContainingOrLastNameContaining(@Param("str") String str);
 

@@ -6,9 +6,6 @@ import lombok.*;
 import java.util.Objects;
 import java.util.Set;
 
-//TODO --- TEST this class against H2 database.
-
-
 @Entity
 @Table(name = "author")
 @Getter
@@ -43,7 +40,6 @@ public class Author {
 
     public void addBook(Book book){
 
-        //TODO -- test to see it works correct.
         if(book == null) return;
 
         book.getAuthors().add(this);

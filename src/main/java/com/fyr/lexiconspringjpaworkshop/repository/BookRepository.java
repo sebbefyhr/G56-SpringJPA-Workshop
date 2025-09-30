@@ -11,9 +11,6 @@ import java.util.Optional;
 @Repository
 public interface BookRepository extends JpaRepository<Book, Integer> {
 
-    //TODO -- TEST this repo.
-    //TODO -- make sure meets requirements.
-
     Optional<Book> findByIsbnIgnoreCase(String isbn);
     Collection<Book> findAllByTitleContaining(String title);
     Collection<Book> findAllByMaxLoanDaysIsLessThan(int maxLoanDaysIsLessThan);

@@ -5,6 +5,7 @@ import com.fyr.lexiconspringjpaworkshop.entity.BookLoan;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.data.repository.query.Param;
@@ -19,14 +20,11 @@ import java.util.Optional;
 @EnableJpaRepositories
 public interface BookLoanRepository extends JpaRepository<BookLoan, Integer> {
 
-    //TODO -- TEST this repo.
-    //TODO -- make sure meets requirements.
 
     Collection<BookLoan> findAllByBorrower_Id(int borrowerId);
     Collection<BookLoan> findAllByBook_Id(int bookId);
     Collection<BookLoan> findAllByReturnedIsFalse();
 
-    //TODO - Rewrite this query to --> • Find all overdue book loans.
     Collection<BookLoan> findAllByDueDateIsBefore(LocalDate now);
 
     Collection<BookLoan> findAllByLoanDateIsAfterAndLoanDateBefore(LocalDate loanDateAfter, LocalDate loanDateBefore);
