@@ -44,6 +44,8 @@ public class Author {
     public void addBook(Book book){
 
         //TODO -- test to see it works correct.
+        if(book == null) return;
+
         book.getAuthors().add(this);
         writtenBooks.add(book);
     }

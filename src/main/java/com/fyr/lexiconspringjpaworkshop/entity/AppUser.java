@@ -59,8 +59,13 @@ public class AppUser {
     public void addBookLoan(BookLoan bl){
 
         //TODO -- ask simon if correct way? if bi-directional this way.
+
+        if(bl == null) return;
+
+        if(!bookLoans.contains(bl)){
+            bookLoans.add(bl);
+        }
         bl.setBorrower(this);
-        bookLoans.add(bl);
     }
 
     @Override

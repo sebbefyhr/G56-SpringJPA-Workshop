@@ -48,6 +48,14 @@ public class BookLoan {
         this.borrower = borrower;
         this.book = book;
     }
+    public BookLoan(LocalDate loanDate, boolean returned, AppUser borrower, Book book) {
+        this.loanDate = loanDate;
+        this.dueDate = calculateDueDate(loanDate, book.getMaxLoanDays());
+        this.returned = returned;
+        this.borrower = borrower;
+        this.book = book;
+    }
+
 
     public BookLoan(int id, LocalDate loanDate, LocalDate dueDate, boolean returned, AppUser borrower, Book book) {
         this.id = id;
@@ -58,6 +66,10 @@ public class BookLoan {
         this.book = book;
     }
 
+    private LocalDate calculateDueDate(LocalDate loanDate, int maxLoanDays) {
+        return loanDate.plusDays(maxLoanDays);
+
+    }
 
     @Override
     public boolean equals(Object o) {

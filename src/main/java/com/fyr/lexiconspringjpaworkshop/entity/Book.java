@@ -48,9 +48,17 @@ public class Book {
     }
 
     public void addAuthor( Author author){
+
         //TODO -- test to see it works correct.
-        author.getWrittenBooks().add(this);
-        authors.add(author);
+
+        if(author == null) return;
+
+        if(!author.getWrittenBooks().contains(this)) {
+            author.getWrittenBooks().add(this);
+        }
+        if(!authors.contains(author)){
+            authors.add(author);
+        }
     }
 
     @Override
