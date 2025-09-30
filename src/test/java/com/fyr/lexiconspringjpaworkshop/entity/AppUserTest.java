@@ -8,9 +8,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,16 +35,16 @@ public class AppUserTest {
     void initData() {
 
         a1 = new AppUser("username", "password", LocalDate.now(),
-                new Details("usersname@Lexicon.com", "seb fyr", LocalDate.parse("1990-09-26")));
+                new Details("usersname@Lexicon.com", "seb fyr", LocalDate.parse("1990-09-26")), new ArrayList<>());
 
         a2 = new AppUser("S.El", "RootAdmin", LocalDate.of(2022, 05, 22),
-                new Details("seimon@lexicon.com", "simon el", LocalDate.parse("1985-05-05")));
+                new Details("seimon@lexicon.com", "simon el", LocalDate.parse("1985-05-05")), new ArrayList<>());
 
         a3 = new AppUser("Mackan", "123456", LocalDate.of(1900, 12, 24),
-                new Details("Markus@Leixon.se", "Markus gudmundsen", LocalDate.parse("1980-11-13")));
+                new Details("Markus@Leixon.se", "Markus gudmundsen", LocalDate.parse("1980-11-13")), new ArrayList<>());
 
         a4 = new AppUser("MerriPerri", "qwerty", LocalDate.of(2024, 10, 10),
-                new Details("mehrdad@Spray.se", "Mehdrdad J", LocalDate.parse("2000-01-03")));
+                new Details("mehrdad@Spray.se", "Mehdrdad J", LocalDate.parse("2000-01-03")), new ArrayList<>());
 
         appUserRepository.saveAll(List.of(a1, a2, a3, a4));
     }
