@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Table(name="app_user")
+@Table(name = "app_user")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,7 +21,7 @@ public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter
-    @Column(name ="id", nullable = false, updatable = false, unique = true)
+    @Column(name = "id", nullable = false, updatable = false, unique = true)
     private int id;
 
     @Setter
@@ -33,18 +33,18 @@ public class AppUser {
     @ToString.Exclude
     private String password;
 
-    @Column(name="reg_date")
+    @Column(name = "reg_date")
     private LocalDate regDate;
 
     @Setter
     @OneToOne
-    @JoinColumn(name="details_id")
+    @JoinColumn(name = "details_id")
     @Cascade(CascadeType.ALL)
     private Details userDetails;
 
     @Setter
     @OneToMany
-    @JoinColumn(name="bookloan_id")
+    @JoinColumn(name = "bookloan_id")
     @Cascade(CascadeType.ALL)
     private List<BookLoan> bookLoans;
 
@@ -56,16 +56,20 @@ public class AppUser {
         this.bookLoans = bookLoans;
     }
 
-    public void addBookLoan(BookLoan bl){
+    public void addBookLoan(BookLoan bl) {
 
+        if (!bl.getBook().isAvailable()) {
+            throw new RuntimeException("Book is not available, choose another book");
+        }
         //TODO -- ask simon if correct way? if bi-directional this way.
 
-        if(bl == null) return;
+        if (bl == null) return;
 
-        if(!bookLoans.contains(bl)){
+        if (!bookLoans.contains(bl)) {
             bookLoans.add(bl);
         }
         bl.setBorrower(this);
+        bl.getBook().setAvailable(false);
     }
 
     @Override

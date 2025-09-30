@@ -37,8 +37,6 @@ public class BookLoan {
     @JoinColumn(name="book_id")
     private Book book;
 
-    //TODO -- Go through the cascadetypes to make sure they are correct.
-
     public BookLoan(){}
 
     public BookLoan(LocalDate loanDate, LocalDate dueDate, boolean returned, AppUser borrower, Book book) {

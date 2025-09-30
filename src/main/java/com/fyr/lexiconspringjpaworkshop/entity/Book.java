@@ -30,15 +30,18 @@ public class Book {
     @Column(name="max_loan_days")
     private int maxLoanDays;
 
+    @Column(name="available")
+    private boolean available = true;
+
     @ManyToMany(mappedBy = "writtenBooks")
     private Set<Author> authors;
 
-    //TODO -- go over this class to make sure it is as should be.
 
     public Book(String isbn, String title, int maxLoanDays) {
         this.isbn = isbn;
         this.title = title;
         this.maxLoanDays = maxLoanDays;
+
     }
     public Book(String isbn, String title, int maxLoanDays, Set<Author> authors) {
         this.isbn = isbn;
@@ -48,8 +51,6 @@ public class Book {
     }
 
     public void addAuthor( Author author){
-
-        //TODO -- test to see it works correct.
 
         if(author == null) return;
 
